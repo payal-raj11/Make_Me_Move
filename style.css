@@ -2,7 +2,9 @@
   margin:0;
   box-sizing: border-box;
 }
-
+[hidden] {
+  display: none !important;
+}
 body {
   display: flex;
   justify-content: center; /* Centers horizontally */

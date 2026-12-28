@@ -1,7 +1,7 @@
 {
   "name": "make_me_move",
   "version": "1.0.0",
-  "description": "",
+  "description": "a to-do and habit tracker application to make me move to complete my tasks",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -13,5 +13,16 @@
   "devDependencies": {
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
-  }
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/payal-raj11/Make_Me_Move.git"
+  },
+  "bugs": {
+    "url": "https://github.com/payal-raj11/Make_Me_Move/issues"
+  },
+  "homepage": "https://github.com/payal-raj11/Make_Me_Move#readme"
 }
