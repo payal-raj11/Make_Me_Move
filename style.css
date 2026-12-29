@@ -319,15 +319,15 @@ ul{
   font-family: 'DM sans',sans-serif;
   flex-shrink: 0;
 }
-.low{
+.Low{
   background-color: #E8EFDA;
   color:#173e32;
 }
-.high{
+.High{
   background-color: #F9E7E1;
   color:#8C3528;
 }
-.medium{
+.Medium{
   background-color: #FFF0D9;
   color:#795019;
 }
