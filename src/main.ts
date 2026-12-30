@@ -76,7 +76,7 @@ let AllTasks:task[]=[
     time:"2:00 PM",
     place:'Personal',
     priority:'High',
-    done:false
+    done:true
     },
     {id:"task_3",
     name:"Book dentist Plan",
@@ -84,13 +84,22 @@ let AllTasks:task[]=[
     place:'Personal',
     priority:'High',
     done:false
+    },
+     {id:"task_1",
+    name:"Review weekly Plan",
+    time:"9:00 AM",
+    place:'Work',
+    priority:'Low',
+    done:false
     }
 ];
 
 console.log(AllTasks);
 /*displaying it on screen */
-let donecount:number=0;
+function rendertasks(){
+    let donecount:number=0;
 const taskslist=document.querySelector("#task-list") as HTMLUListElement | null;
+taskslist?.replaceChildren();
 for(let i:number=0;i<AllTasks.length;i++){
         if(taskslist && AllTasks[i]){
             if(AllTasks[i].done)donecount++;
@@ -99,8 +108,27 @@ for(let i:number=0;i<AllTasks.length;i++){
             const checkbox:HTMLInputElement=document.createElement('input');
             checkbox.type='checkbox';
             checkbox.classList.add("tick_box");
+            checkbox.addEventListener("change",()=>{
+                AllTasks[i].done=!AllTasks[i].done;
+                if(AllTasks[i].done){
+                    checkbox.checked=true;
+                    donecount++;
+                }
+                else{
+                    checkbox.checked=false;
+                    donecount--;
+                }
+                saveTasks();
+                updateprogress();
+            })
+            if(AllTasks[i].done){
+                    checkbox.checked=true;
+            }
+            
+
             li.classList.add("task");
             li.append(checkbox);
+            
             /*div content*/
             const div1=document.createElement('div');
             div1.classList.add('details');
@@ -139,8 +167,10 @@ for(let i:number=0;i<AllTasks.length;i++){
         }
 }
 /*today's task*/
+
 document.querySelector('#items_no').textContent=AllTasks.length+' items';
 /*status*/
+function updateprogress(){
 const words = ["Zero", "One", "Two", "Three", "Four", "Five","Six" ,"Seven" ,"Eight","Nine","Ten"];
 if(donecount>10){
     document.querySelector('#quote').textContent='More than ten tasks down.keep going'; 
@@ -151,5 +181,118 @@ else{
 
  document.querySelector('#comp_st').textContent=donecount + ' of ' + AllTasks.length + ' done';
 
- //ticking box updating the cards 
- 
+}
+updateprogress();
+}
+
+const addbtn=document.querySelector<HTMLElement>("#add_task");
+const addDialog=document.querySelector<HTMLDialogElement>("#add_task_dialog")
+addbtn.addEventListener('click',()=>{
+       
+        addDialog?.showModal();
+        })
+function addtask(info:task){
+     AllTasks.push(info);
+     saveTasks();
+    rendertasks();
+    addDialog?.close();
+}
+const saved = localStorage.getItem("tasks");
+if (saved) {
+  AllTasks = JSON.parse(saved) as task[];
+}
+
+
+rendertasks();
+
+const dueInput = document.querySelector<HTMLInputElement>("#due-input");
+const dueText=document.querySelector<HTMLElement>("#due-text");
+
+dueInput?.addEventListener("click", () => {
+    //showpicker is built in of browser used to open the small dialog of date and time
+    
+  dueInput.showPicker();
+
+    
+});
+dueInput?.addEventListener("change", () => {
+    //showpicker is built in of browser used to open the small dialog of date and tim
+
+    if(dueText){
+        dueText.textContent=dueInput.value;
+    }
+});
+
+//for the time 
+const timeInput=document.querySelector<HTMLInputElement>("#time_input");
+const timeText=document.querySelector<HTMLElement>("#time_text");
+
+timeInput?.addEventListener("click",()=>{
+    timeInput.showPicker();
+})
+timeInput?.addEventListener("change",()=>{
+    if(timeText){
+        timeText.textContent=timeInput.value;
+    }
+})
+//closing of dialog
+const cross_task=document.querySelector<HTMLElement>("#cross_task");
+cross_task?.addEventListener("click",()=>{
+    addDialog?.close();
+})
+
+const buttons=document.querySelectorAll<HTMLButtonElement>(".priority_bar");
+let prev_prior:HTMLButtonElement | undefined;;
+prev_prior=buttons[1];
+buttons?.forEach((button)=>{
+     if(button.classList.contains("chose_add_pr")){
+        prev_prior=button;
+    }
+    button.addEventListener('click',()=>{
+         if(prev_prior)prev_prior.classList.remove("chose_add_pr")
+        button.classList.add("chose_add_pr");
+        prev_prior=button;
+       
+    })
+}
+)
+/*interface task{
+    id:string;
+    name:string;
+    
+    time:Time;
+    place:Place;
+    priority:Priority;
+    done:boolean;
+}
+*/
+//make the add _task we can use the value of each boxes and if no value is there throw an alert to  put something there 
+const submit_task=document.querySelector<HTMLElement>("#submit_task");
+const task_input=document.querySelector<HTMLElement>("#task_input");
+submit_task?.addEventListener('click',()=>{
+    let id_name=`task_${AllTasks.length+1}`;
+    if(!task_input.value){
+        alert("enter the task name");
+
+    }
+    else if(!dueInput.value){
+        alert("enter the  date");
+    }
+    else if(!timeInput.value){
+         alert("enter the  date");
+    }
+    else{
+        addtask({id:id_name,name: task_input.value,time:timeInput.value,place:"work",priority:prev_prior?.textContent .trim() as Priority,done:false});
+    }
+
+})
+function saveTasks(): void {
+    console.log("saving", AllTasks.length);
+  
+  localStorage.setItem("tasks", JSON.stringify(AllTasks));
+}
+
+//filters 
+//ALL:shows all the tasks 
+//to do:shows all the incomplete task
+//Done:shows all the completed task

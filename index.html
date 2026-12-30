@@ -67,7 +67,7 @@
     <div id="status">
         <div id="text">
             <p id="progress">TODAY'S PROGRESS</p>
-            <P id="comp_st">1 of 4 done</P>
+            <P id="comp_st"></P>
             <p id="quote">One task down.keep going</p>
         </div>
     </div>
@@ -95,8 +95,73 @@
     </div>
     <ul class="task-list" id="task-list">
     </ul>
-    
-    
+    <!--dialog box-->
+    <dialog id="add_task_dialog" class="dialog">
+        <div id="add_task1">
+            <div id="add_task1_1">
+                 <div id="text">
+                    <p class="fuddu">DAILY TASK</p>
+                    <P class="activity">Add task</P>
+                   
+            </div>
+            <button class="cross" id="cross_task">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="36" height="36" rx="18" fill="#E8EFDA"/>
+<path d="M14 14L22 22M22 14L14 22" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#173E32"/>
+</svg>
+
+            </button>
+            </div>
+           
+             <p class="gyan">Give it a name , data , and a priority.</p>
+        </div>
+         <div id="add_task2">
+            <p class="title">Task name</p>
+            <input type="text" class="input" id="task_input" placeholder="e.g. Plan tomorrow's meals">
+            
+        </div>
+         <div id="add_task3">
+            <div class="due_date">
+                <p class="title">Due date</p>
+                <div class="select_bar">
+                     <div id="date_icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 2.5V6.25M10 2.5V6.25M2.5 7.5H12.5M2.5 5H12.5V12.5H2.5V5Z" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#2D5C49"/>
+</svg>
+</div>          <span class="bar-text" id="due-text">Pick a date</span>
+               <input type="date" id="due-input" name="due">
+                </div>
+               
+            </div>
+            <div id="time">
+                 <p class="title">Time</p>
+                 <div class="select_bar">
+                    <div ><svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.5 4.375V7.5L9.375 8.75M12.5 7.5C12.5 8.82608 11.9732 10.0979 11.0355 11.0355C10.0979 11.9732 8.82608 12.5 7.5 12.5C6.17392 12.5 4.90215 11.9732 3.96447 11.0355C3.02678 10.0979 2.5 8.82608 2.5 7.5C2.5 6.17392 3.02678 4.90215 3.96447 3.96447C4.90215 3.02678 6.17392 2.5 7.5 2.5C8.82608 2.5 10.0979 3.02678 11.0355 3.96447C11.9732 4.90215 12.5 6.17392 12.5 7.5Z" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" stroke="#2D5C49"/>
+</svg>
+</div>
+    <span class="bar_text" id="time_text">Pick a Time</span>
+    <input type="time" id="time_input" name="time">
+                    
+               
+                 </div>
+                 
+                
+
+            </div>
+            
+        </div>
+         <div id="add_task4">
+            <p class="title">Priority</p>
+            <div id="task_prior">
+                <div id="bar_low" class="priority_bar">Low</div>
+                <div id="bar_medium" class="priority_bar chose_add_pr">Medium</div>
+                <div id="bar_high" class="priority_bar">High</div>
+            </div>
+            
+        </div> 
+        <input type="submit" value="Add task" class="submit_box" id="submit_task">
+
+    </dialog>
     </section>
     <!--Habits-->
     <section
