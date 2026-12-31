@@ -296,3 +296,35 @@ function saveTasks(): void {
 //ALL:shows all the tasks 
 //to do:shows all the incomplete task
 //Done:shows all the completed task
+
+const all=document.querySelector("#all");
+const todo=document.querySelector("#todo");
+const done=document.querySelector("#done");
+type chip_type='all'|'todo'|'done'='all';
+let prev_chip:chip_type='all';
+function findchip(info:chip_type){
+    if(info=='all')return all;
+    else if(info=='todo')return todo;
+    else return done;
+}
+all?.addEventListener("click",()=>{
+ rendertasks();
+    findchip(prev_chip)?.classList.remove("selected");
+    all.classList.add("selected");
+    prev_chip='all';
+    
+})
+todo?.addEventListener("click",()=>{
+ rendertasks();
+    findchip(prev_chip)?.classList.remove("selected");
+    todo.classList.add("selected");
+     prev_chip='todo';
+    
+})
+done?.addEventListener("click",()=>{
+ rendertasks();
+    findchip(prev_chip)?.classList.remove("selected");
+    done.classList.add("selected");
+     prev_chip='done';
+    
+})

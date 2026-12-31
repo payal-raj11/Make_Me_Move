@@ -255,9 +255,40 @@ function saveTasks() {
     console.log("saving", AllTasks.length);
     localStorage.setItem("tasks", JSON.stringify(AllTasks));
 }
-export {};
 //filters 
 //ALL:shows all the tasks 
 //to do:shows all the incomplete task
 //Done:shows all the completed task
+const all = document.querySelector("#all");
+const todo = document.querySelector("#todo");
+const done = document.querySelector("#done");
+'all';
+let prev_chip = 'all';
+function findchip(info) {
+    if (info == 'all')
+        return all;
+    else if (info == 'todo')
+        return todo;
+    else
+        return done;
+}
+all?.addEventListener("click", () => {
+    rendertasks();
+    findchip(prev_chip)?.classList.remove("selected");
+    all.classList.add("selected");
+    prev_chip = 'all';
+});
+todo?.addEventListener("click", () => {
+    rendertasks();
+    findchip(prev_chip)?.classList.remove("selected");
+    todo.classList.add("selected");
+    prev_chip = 'todo';
+});
+done?.addEventListener("click", () => {
+    rendertasks();
+    findchip(prev_chip)?.classList.remove("selected");
+    done.classList.add("selected");
+    prev_chip = 'done';
+});
+export {};
 //# sourceMappingURL=main.js.map
