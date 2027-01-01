@@ -268,7 +268,7 @@ buttons?.forEach((button)=>{
 */
 //make the add _task we can use the value of each boxes and if no value is there throw an alert to  put something there 
 const submit_task=document.querySelector<HTMLElement>("#submit_task");
-const task_input=document.querySelector<HTMLElement>("#task_input");
+const task_input=document.querySelector<HTMLInputElement>("#task_input");
 submit_task?.addEventListener('click',()=>{
     let id_name=`task_${AllTasks.length+1}`;
     if(!task_input.value){
@@ -282,7 +282,7 @@ submit_task?.addEventListener('click',()=>{
          alert("enter the  date");
     }
     else{
-        addtask({id:id_name,name: task_input.value,time:timeInput.value,place:"work",priority:prev_prior?.textContent .trim() as Priority,done:false});
+        addtask({id:id_name,name: task_input.value,time:timeInput.value,place:"Work",priority:prev_prior?.textContent .trim() as Priority,done:false});
     }
 
 })
@@ -300,7 +300,7 @@ function saveTasks(): void {
 const all=document.querySelector("#all");
 const todo=document.querySelector("#todo");
 const done=document.querySelector("#done");
-type chip_type='all'|'todo'|'done'='all';
+type chip_type='all'|'todo'|'done';
 let prev_chip:chip_type='all';
 function findchip(info:chip_type){
     if(info=='all')return all;
@@ -327,4 +327,12 @@ done?.addEventListener("click",()=>{
     done.classList.add("selected");
      prev_chip='done';
     
+})
+
+//filter
+const filter_dialog=document.querySelector<HTMLDialogElement>("#filter_dialog");
+const filter=document.querySelector<HTMLElement>(".filter-btn")
+filter?.addEventListener("click",()=>{
+    console.log("filter clicked");
+    filter_dialog?.showModal();
 })

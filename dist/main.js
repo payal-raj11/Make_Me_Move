@@ -248,7 +248,7 @@ submit_task?.addEventListener('click', () => {
         alert("enter the  date");
     }
     else {
-        addtask({ id: id_name, name: task_input.value, time: timeInput.value, place: "work", priority: prev_prior?.textContent.trim(), done: false });
+        addtask({ id: id_name, name: task_input.value, time: timeInput.value, place: "Work", priority: prev_prior?.textContent.trim(), done: false });
     }
 });
 function saveTasks() {
@@ -262,7 +262,6 @@ function saveTasks() {
 const all = document.querySelector("#all");
 const todo = document.querySelector("#todo");
 const done = document.querySelector("#done");
-'all';
 let prev_chip = 'all';
 function findchip(info) {
     if (info == 'all')
@@ -289,6 +288,13 @@ done?.addEventListener("click", () => {
     findchip(prev_chip)?.classList.remove("selected");
     done.classList.add("selected");
     prev_chip = 'done';
+});
+//filter
+const filter_dialog = document.querySelector("#filter_dialog");
+const filter = document.querySelector(".filter-btn");
+filter?.addEventListener("click", () => {
+    console.log("filter clicked");
+    filter_dialog?.showModal();
 });
 export {};
 //# sourceMappingURL=main.js.map
